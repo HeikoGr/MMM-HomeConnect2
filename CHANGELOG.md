@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.8.3](https://github.com/HeikoGr/MMM-HomeConnect2/compare/v1.8.2...v1.8.3) (2026-11-28)
+
+
+### 🔧 Maintenance
+
+* **deps-dev:** bump @biomejs/biome from 2.6.6 to 2.6.7 in the npm-development group ([#143](https://github.com/HeikoGr/MMM-HomeConnect2/issues/143)) ([1a628b2](https://github.com/HeikoGr/MMM-HomeConnect2/commit/1a628b28de44075c52fa919dc8296216550b8bc0))
+* **deps-dev:** bump @biomejs/biome from 2.6.7 to 2.6.8 in the npm-development group ([#144](https://github.com/HeikoGr/MMM-HomeConnect2/issues/144)) ([7b71421](https://github.com/HeikoGr/MMM-HomeConnect2/commit/7b71421a7f4321d630c4389a91819bcf420fb0a3))
+* **deps-dev:** bump @biomejs/biome from 2.6.8 to 2.6.9 in the npm-development group ([#145](https://github.com/HeikoGr/MMM-HomeConnect2/issues/145)) ([ef75867](https://github.com/HeikoGr/MMM-HomeConnect2/commit/ef758679f8db0b0b67ab9dd228e238a0e6b623dd))
+* **deps:** update mmm-shared ([#146](https://github.com/HeikoGr/MMM-HomeConnect2/issues/146)) ([0254d96](https://github.com/HeikoGr/MMM-HomeConnect2/commit/0254d9612dfb1469c4af31beda4a68e770e07e84))
+
 ## [1.8.2](https://github.com/HeikoGr/MMM-HomeConnect2/compare/v1.8.1...v1.8.2) (2026-11-15)
 
 

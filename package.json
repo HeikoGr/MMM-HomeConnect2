@@ -1,6 +1,6 @@
 {
   "name": "mmm-homeconnect2",
-  "version": "1.8.2",
+  "version": "1.8.3",
   "private": true,
   "description": "MagicMirror² Module for Home Connect",
   "keywords": [
@@ -45,6 +45,6 @@
     "qrcode": "^1.5.4"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.6"
+    "@biomejs/biome": "^2.6.9"
   }
 }
