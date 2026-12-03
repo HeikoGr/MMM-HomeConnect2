@@ -41,7 +41,7 @@
     "test:live": "node scripts/live-smoke-test.js"
   },
   "dependencies": {
-    "eventsource": "^5.1.5",
+    "eventsource": "^5.1.6",
     "qrcode": "^1.5.4"
   },
   "devDependencies": {
