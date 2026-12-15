@@ -41,10 +41,10 @@
     "test:live": "node scripts/live-smoke-test.js"
   },
   "dependencies": {
-    "eventsource": "^5.1.5",
+    "eventsource": "^5.1.7",
     "qrcode": "^1.5.4"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.9"
+    "@biomejs/biome": "^2.6.11"
   }
 }
