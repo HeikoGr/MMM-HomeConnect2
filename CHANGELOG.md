@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.5](https://github.com/HeikoGr/MMM-HomeConnect2/compare/v1.8.4...v1.8.5) (2026-12-15)
+
+
+### 🔧 Maintenance
+
+* **deps:** bump the actions group across 1 directory with 2 updates ([#152](https://github.com/HeikoGr/MMM-HomeConnect2/issues/152)) ([62e4e3a](https://github.com/HeikoGr/MMM-HomeConnect2/commit/62e4e3a3b229cb00730264f3b17c79b130777663))
+
 ## [1.8.4](https://github.com/HeikoGr/MMM-HomeConnect2/compare/v1.8.3...v1.8.4) (2026-12-15)
 
 
