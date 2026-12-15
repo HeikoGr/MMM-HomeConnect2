@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.4](https://github.com/HeikoGr/MMM-HomeConnect2/compare/v1.8.3...v1.8.4) (2026-12-15)
+
+
+### 🔧 Maintenance
+
+* **deps:** bump eventsource to 5.1.7, @biomejs/biome to 2.6.11 and update mmm-shared ([#153](https://github.com/HeikoGr/MMM-HomeConnect2/issues/153)) ([1e2b5e9](https://github.com/HeikoGr/MMM-HomeConnect2/commit/1e2b5e93bc7a0bb49600b74f90637de1bf892c91))
+
 ## [1.8.3](https://github.com/HeikoGr/MMM-HomeConnect2/compare/v1.8.2...v1.8.3) (2026-11-28)
 
 
