@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MMM-HomeConnect2 configuration",
+  "description": "The config object of the module entry in MagicMirror's config.js.",
+  "type": "object",
+  "required": ["clientId"],
+  "properties": {
+    "clientId": { "type": "string", "default": "", "description": "Client ID of your Home Connect application." },
+    "clientSecret": {
+      "type": "string",
+      "default": "",
+      "description": "Client secret, if your Home Connect application requires one."
+    },
+    "showDeviceIcon": { "type": "boolean", "default": true, "description": "Show appliance icons." },
+    "showAlwaysAllDevices": {
+      "type": "boolean",
+      "default": false,
+      "description": "Always show all appliances, regardless of their state."
+    },
+    "showDeviceIfDoorIsOpen": {
+      "type": "boolean",
+      "default": true,
+      "description": "Keep an appliance visible while its door is open."
+    },
+    "showDeviceIfFailure": {
+      "type": "boolean",
+      "default": true,
+      "description": "Keep an appliance visible while it reports a failure."
+    },
+    "showDeviceIfInfoIsAvailable": {
+      "type": "boolean",
+      "default": true,
+      "description": "Keep an appliance visible while useful status data exists, even if it is idle."
+    },
+    "progressRefreshIntervalMs": {
+      "type": "number",
+      "default": 30000,
+      "description": "How often the display redraws countdowns and progress, in milliseconds. Values below 5000 are raised to 5000."
+    },
+    "logLevel": {
+      "type": "string",
+      "enum": ["", "none", "error", "warn", "info", "debug"],
+      "default": "",
+      "description": "Narrows MagicMirror's global logLevel for this module. Empty means the global level alone; \"debug\" also shows the debug panel."
+    }
+  }
+}
