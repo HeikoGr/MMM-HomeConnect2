@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.1](https://github.com/HeikoGr/MMM-HomeConnect2/compare/v1.9.0...v1.9.1) (2026-12-26)
+
+
+### 🐛 Fixes
+
+* **api:** reopen every event stream after a token refresh and time out stalled responses ([#164](https://github.com/HeikoGr/MMM-HomeConnect2/issues/164)) ([c11c8a7](https://github.com/HeikoGr/MMM-HomeConnect2/commit/c11c8a7f62646686cb2b926ecba1b9320961514b))
+
 ## [1.9.0](https://github.com/HeikoGr/MMM-HomeConnect2/compare/v1.8.5...v1.9.0) (2026-12-26)
 
 
