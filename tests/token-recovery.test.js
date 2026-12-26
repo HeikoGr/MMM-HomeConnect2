@@ -162,6 +162,48 @@ const originalFetch = globalThis.fetch;
     hc.destroy();
   }
 
+  // --- one expired token closes several channels at once ------------------
+  // Every channel answered with 401 is closed; all of them must come back, not
+  // only the one that started the refresh.
+  for (const [label, refresh, expectedDelay] of [
+    ["refreshed", () => jsonResponse(200, VALID), (delay) => delay < 1000],
+    ["refresh failed, retry planned", () => jsonResponse(503, {}), (delay) => delay >= 29000],
+    ["login rejected", () => jsonResponse(400, { error: "invalid_grant" }), null],
+  ]) {
+    const { hc } = loadClient((n) => (n === 1 ? jsonResponse(200, VALID) : refresh()));
+    await hc.init();
+    const labels = ["device:A", "device:B", "device:C"];
+    for (const channel of labels) {
+      hc.handleEventSourceError(channel, { code: 401, message: "Unauthorized" });
+    }
+    await new Promise((resolve) => setImmediate(resolve));
+    const states = labels.map((channel) => hc.getEventSourceRetryState(channel));
+    if (expectedDelay) {
+      assert.ok(
+        states.every((state) => state.timer && expectedDelay(state.retryAt - Date.now())),
+        `${label}: every closed channel is reopened`,
+      );
+    } else {
+      assert.ok(
+        states.every((state) => !state.timer),
+        `${label}: the helper replaces the client, nothing is reopened`,
+      );
+    }
+    hc.destroy();
+  }
+
+  // A client discarded while the refresh is still running reopens nothing.
+  {
+    const { hc } = loadClient(() => jsonResponse(200, VALID));
+    await hc.init();
+    hc.handleEventSourceError("device:A", { code: 401, message: "Unauthorized" });
+    hc.handleEventSourceError("device:B", { code: 401, message: "Unauthorized" });
+    hc.closeEventSources();
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.ok(["device:A", "device:B"].every((channel) => !hc.getEventSourceRetryState(channel).timer));
+    hc.destroy();
+  }
+
   // A status code is taken from the error, never from the message ("...:443" is no status).
   {
     const { hc } = loadClient(() => jsonResponse(200, VALID));
