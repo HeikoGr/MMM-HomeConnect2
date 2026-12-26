@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.9.0](https://github.com/HeikoGr/MMM-HomeConnect2/compare/v1.8.5...v1.9.0) (2026-12-26)
+
+
+### 🔌 Features
+
+* add config.schema.json ([#159](https://github.com/HeikoGr/MMM-HomeConnect2/issues/159)) ([b6bb16a](https://github.com/HeikoGr/MMM-HomeConnect2/commit/b6bb16a89dab131dc0ec3d1c2c3a93d6e50a91ee))
+
+
+### 🔧 Tooling
+
+* run dependabot auto merge on pull_request ([#162](https://github.com/HeikoGr/MMM-HomeConnect2/issues/162)) ([63d63c3](https://github.com/HeikoGr/MMM-HomeConnect2/commit/63d63c39e52acc93f33e2b593cf609c5cb307120))
+
+
+### 🔧 Maintenance
+
+* **deps-dev:** bump @biomejs/biome from 2.6.11 to 2.6.12 in the npm-development group ([#160](https://github.com/HeikoGr/MMM-HomeConnect2/issues/160)) ([5a95039](https://github.com/HeikoGr/MMM-HomeConnect2/commit/5a95039fe348eadecee71b8b72e61b663000e95a))
+* **deps:** bump googleapis/release-please-action from 5.0.1 to 5.0.2 in the actions group ([#158](https://github.com/HeikoGr/MMM-HomeConnect2/issues/158)) ([31b5614](https://github.com/HeikoGr/MMM-HomeConnect2/commit/31b56147a3b7870c314beb3fcf4b41ff06d68975))
+
 ## [1.8.5](https://github.com/HeikoGr/MMM-HomeConnect2/compare/v1.8.4...v1.8.5) (2026-12-15)
 
 
