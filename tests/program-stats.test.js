@@ -400,7 +400,6 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   }
 
   console.log("program-stats tests passed");
-})().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+  // No catch: a rejection ends the process with its stack trace, which console.error would not
+  // show (helpers/quiet-console.js).
+})();
