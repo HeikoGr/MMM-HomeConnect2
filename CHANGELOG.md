@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.10.0](https://github.com/HeikoGr/MMM-HomeConnect2/compare/v1.9.1...v1.10.0) (2026-12-27)
+
+
+### 🔌 Features
+
+* hint on the mirror when the installation still follows master ([#167](https://github.com/HeikoGr/MMM-HomeConnect2/issues/167)) ([5d4c5db](https://github.com/HeikoGr/MMM-HomeConnect2/commit/5d4c5dbf6ac6588630115eb045d6ce840ab66424))
+
+
+### 🧪 Testing
+
+* make the session and token recovery tests independent of timing ([#168](https://github.com/HeikoGr/MMM-HomeConnect2/issues/168)) ([4dd3389](https://github.com/HeikoGr/MMM-HomeConnect2/commit/4dd338967fa4bfe4efea13d39f18a51c863ae1ba))
+
 ## [1.9.1](https://github.com/HeikoGr/MMM-HomeConnect2/compare/v1.9.0...v1.9.1) (2026-12-26)
 
 
