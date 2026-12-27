@@ -166,28 +166,26 @@ const originalFetch = globalThis.fetch;
   // Every channel answered with 401 is closed; all of them must come back, not
   // only the one that started the refresh.
   for (const [label, refresh, expectedDelay] of [
-    ["refreshed", () => jsonResponse(200, VALID), (delay) => delay < 1000],
+    ["refreshed", () => jsonResponse(200, VALID), (delay) => delay === 0],
     ["refresh failed, retry planned", () => jsonResponse(503, {}), (delay) => delay >= 29000],
     ["login rejected", () => jsonResponse(400, { error: "invalid_grant" }), null],
   ]) {
     const { hc } = loadClient((n) => (n === 1 ? jsonResponse(200, VALID) : refresh()));
     await hc.init();
+    // Recorded instead of started: a channel reopened without delay has a timer that may already
+    // have fired by the time it is checked.
+    const reopened = new Map();
+    hc.scheduleEventSourceRecreate = (delayMs, channel) => reopened.set(channel, delayMs);
     const labels = ["device:A", "device:B", "device:C"];
     for (const channel of labels) {
       hc.handleEventSourceError(channel, { code: 401, message: "Unauthorized" });
     }
     await new Promise((resolve) => setImmediate(resolve));
-    const states = labels.map((channel) => hc.getEventSourceRetryState(channel));
     if (expectedDelay) {
-      assert.ok(
-        states.every((state) => state.timer && expectedDelay(state.retryAt - Date.now())),
-        `${label}: every closed channel is reopened`,
-      );
+      assert.deepStrictEqual([...reopened.keys()].sort(), labels, `${label}: every closed channel is reopened`);
+      assert.ok([...reopened.values()].every(expectedDelay), `${label}: delays ${[...reopened.values()]}`);
     } else {
-      assert.ok(
-        states.every((state) => !state.timer),
-        `${label}: the helper replaces the client, nothing is reopened`,
-      );
+      assert.strictEqual(reopened.size, 0, `${label}: the helper replaces the client, nothing is reopened`);
     }
     hc.destroy();
   }
@@ -196,11 +194,13 @@ const originalFetch = globalThis.fetch;
   {
     const { hc } = loadClient(() => jsonResponse(200, VALID));
     await hc.init();
+    const reopened = [];
+    hc.scheduleEventSourceRecreate = (_delayMs, channel) => reopened.push(channel);
     hc.handleEventSourceError("device:A", { code: 401, message: "Unauthorized" });
     hc.handleEventSourceError("device:B", { code: 401, message: "Unauthorized" });
     hc.closeEventSources();
     await new Promise((resolve) => setImmediate(resolve));
-    assert.ok(["device:A", "device:B"].every((channel) => !hc.getEventSourceRetryState(channel).timer));
+    assert.deepStrictEqual(reopened, []);
     hc.destroy();
   }
 
@@ -378,7 +378,6 @@ const originalFetch = globalThis.fetch;
   globalThis.fetch = originalFetch;
   console.log("token-recovery tests passed");
   process.exit(0);
-})().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+  // No catch: a rejection ends the process with its stack trace, which console.error would not
+  // show (helpers/quiet-console.js).
+})();
