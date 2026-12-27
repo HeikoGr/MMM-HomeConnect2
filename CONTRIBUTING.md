@@ -50,14 +50,14 @@ PR title when the PR changes runtime source under `lib/`, `translations/`, `node
 
 4. Create a PR
 
-- Open the PR against `develop` (not `master`) with testing steps. CI runs lint, tests and the PR
+- Open the PR against `develop` (not `main`) with testing steps. CI runs lint, tests and the PR
   title checks.
 
 5. Releases
 
 Releases are prepared on `develop`: release-please keeps a `chore(develop): release x.y.z` PR up to
 date. Merging it bumps the version and writes the changelog on `develop`; a PR from `develop` to
-`master` (merge commit) then publishes the release, tag and GitHub release.
+`main` (merge commit) then publishes the release, tag and GitHub release.
 
 Dependencies: Dependabot opens grouped PRs against `develop` (minor and patch, new releases wait
 3 days). Updates of GitHub Actions and devDependencies merge themselves once CI passes; runtime

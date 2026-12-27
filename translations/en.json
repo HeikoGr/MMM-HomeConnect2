@@ -44,5 +44,7 @@
   "RATE_LIMIT_WAIT": "Home Connect API limit reached - waiting {seconds} s",
   "RATE_LIMIT_RESTART": "Home Connect API limit reached - please restart MagicMirror in 2 minutes",
   "RATE_LIMIT_REACHED": "Home Connect API limit reached",
-  "ALERT_DUST_BOX_MISSING": "Dust box missing"
+  "ALERT_DUST_BOX_MISSING": "Dust box missing",
+  "LEGACY_BRANCH_TITLE": "Please switch to the main branch",
+  "LEGACY_BRANCH": "This installation still follows the old branch \"master\". How to switch: README, section \"Update\"."
 }

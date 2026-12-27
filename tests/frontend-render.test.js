@@ -147,6 +147,17 @@ function createInstance(overrides = {}) {
     });
     const runningDom = runningInstance.getDom();
     assert.ok(runningDom.innerHTML.includes("ACTIVE_PROGRAM: Eco 40-60"));
+
+    // The backend found "master" checked out: a hint above the cards, which stay.
+    assert.ok(!runningDom.innerHTML.includes("LEGACY_BRANCH"));
+    runningInstance.socketNotificationReceived("MMM-HomeConnect2_EVENT", {
+      identifier: "test-instance",
+      action: "LEGACY_BRANCH",
+      data: {},
+    });
+    const legacyHtml = runningInstance.getDom().innerHTML;
+    assert.ok(legacyHtml.includes("LEGACY_BRANCH_TITLE"));
+    assert.ok(legacyHtml.includes("ACTIVE_PROGRAM: Eco 40-60"));
     assert.ok(runningDom.innerHTML.includes("Silent • varioSpeed"));
     assert.ok(runningDom.innerHTML.includes("35%"));
     assert.ok(runningDom.innerHTML.includes("deviceProgressBar"));

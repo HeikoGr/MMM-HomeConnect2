@@ -52,7 +52,6 @@ const within = (promise, ms) =>
 
   console.log("request-timeout tests passed");
   process.exit(0);
-})().catch((error) => {
-  console.error(error);
-  process.exit(1);
-});
+  // No catch: a rejection ends the process with its stack trace, which console.error would not
+  // show (helpers/quiet-console.js).
+})();

@@ -44,5 +44,7 @@
   "RATE_LIMIT_WAIT": "Home Connect API-grænse nået – venter {seconds} s",
   "RATE_LIMIT_RESTART": "Home Connect API-grænse nået – genstart MagicMirror om 2 minutter",
   "RATE_LIMIT_REACHED": "Home Connect API-grænse nået",
-  "ALERT_DUST_BOX_MISSING": "Støvbeholder mangler"
+  "ALERT_DUST_BOX_MISSING": "Støvbeholder mangler",
+  "LEGACY_BRANCH_TITLE": "Skift venligst til branchen main",
+  "LEGACY_BRANCH": "Denne installation følger stadig den gamle branch \"master\". Vejledning: README, afsnittet \"Update\"."
 }

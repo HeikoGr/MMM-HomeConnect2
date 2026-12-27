@@ -8,6 +8,7 @@ const { persistRateLimitUntil, readRateLimitUntil } = require("./lib/rate-limit-
 const { persistProgramStats, readProgramStats } = require("./lib/program-stats");
 const { persistRunStates, readRunStates } = require("./lib/run-state-store");
 const { migrateLegacyStateFiles } = require("./lib/state-files");
+const { SWITCH_COMMAND, isOnLegacyBranch } = require("./lib/legacy-branch");
 const shared = require("./lib/mmm-shared/mmm-shared");
 const { createClientRegistry, formatLogEntry } = require("./lib/mmm-shared/backend-session");
 const NodeHelper = require("node_helper"),
@@ -275,6 +276,10 @@ module.exports = NodeHelper.create({
   start() {
     log.info(`Starting module helper: ${this.name}`);
     this.startedAt = Date.now();
+    this.onLegacyBranch = isOnLegacyBranch(__dirname);
+    if (this.onLegacyBranch) {
+      log.warn(`This installation still follows the old branch "master". Switch once: ${SWITCH_COMMAND}`);
+    }
 
     /*
      * A display stays registered while its browser socket is connected; one

@@ -44,5 +44,7 @@
   "RATE_LIMIT_WAIT": "Home-Connect-API-Limit erreicht – warte {seconds} s",
   "RATE_LIMIT_RESTART": "Home-Connect-API-Limit erreicht – bitte MagicMirror in 2 Minuten neu starten",
   "RATE_LIMIT_REACHED": "Home-Connect-API-Limit erreicht",
-  "ALERT_DUST_BOX_MISSING": "Staubbehälter fehlt"
+  "ALERT_DUST_BOX_MISSING": "Staubbehälter fehlt",
+  "LEGACY_BRANCH_TITLE": "Bitte auf den Branch main wechseln",
+  "LEGACY_BRANCH": "Diese Installation folgt noch dem alten Branch \"master\". Anleitung: README, Abschnitt \"Update\"."
 }

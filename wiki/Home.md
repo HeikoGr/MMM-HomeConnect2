@@ -4,9 +4,9 @@ MMM-HomeConnect2 connects Home Connect appliances to MagicMirror without requiri
 
 ## Screenshot
 
-![MMM-HomeConnect2](https://raw.githubusercontent.com/HeikoGr/MMM-HomeConnect2/master/img/screenshot.png)
+![MMM-HomeConnect2](https://raw.githubusercontent.com/HeikoGr/MMM-HomeConnect2/main/img/screenshot.png)
 
-![Device states](https://raw.githubusercontent.com/HeikoGr/MMM-HomeConnect2/master/img/screenshot-states.png)
+![Device states](https://raw.githubusercontent.com/HeikoGr/MMM-HomeConnect2/main/img/screenshot-states.png)
 
 Use this wiki if you want to:
 
