@@ -8,8 +8,11 @@ const path = require("node:path");
 
 // The auth paths persist and delete the refresh token file. Redirect that path into
 // a temp directory so running the tests never touches a real Home Connect session.
-const testRefreshTokenPath = path.join(os.tmpdir(), "mmm-homeconnect2-test-refresh-token.json");
-const testRateLimitPath = path.join(os.tmpdir(), "mmm-homeconnect2-test-rate-limit.json");
+// One directory per run: two runs at the same time must not delete each other's files.
+const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "mmm-homeconnect2-session-"));
+process.on("exit", () => fs.rmSync(tmpDir, { recursive: true, force: true }));
+const testRefreshTokenPath = path.join(tmpDir, "refresh-token.json");
+const testRateLimitPath = path.join(tmpDir, "rate-limit.json");
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -93,13 +96,24 @@ function registeredInstances() {
   // Rate limiting is derived from the deadline alone - no state to get out of sync.
   assert.strictEqual(helper.isRateLimited(), false);
 
-  // setRateLimitUntil() also writes the block to disk, which can take longer than a few milliseconds on a
-  // busy CI runner: the deadline has to leave room for that, and expiry is awaited, not timed.
-  helper.setRateLimitUntil(Date.now() + 250);
-  assert.strictEqual(helper.isRateLimited(), true);
-
-  await waitUntil(() => !helper.isRateLimited());
-  assert.strictEqual(helper.isRateLimited(), false, "An elapsed rate limit must clear itself without a release timer");
+  // The clock is set by hand: setRateLimitUntil() also writes the block to disk, and on a busy CI
+  // runner that alone outlasted a short real deadline.
+  const realDateNow = Date.now;
+  let clock = realDateNow();
+  Date.now = () => clock;
+  try {
+    helper.setRateLimitUntil(clock + 250);
+    clock += 249;
+    assert.strictEqual(helper.isRateLimited(), true);
+    clock += 1;
+    assert.strictEqual(
+      helper.isRateLimited(),
+      false,
+      "An elapsed rate limit must clear itself without a release timer",
+    );
+  } finally {
+    Date.now = realDateNow;
+  }
 
   helper.setRateLimitUntil(Date.now() + 60 * 1000);
   assert.strictEqual(helper.isRateLimited(), true);
@@ -485,10 +499,12 @@ function registeredInstances() {
   assert.strictEqual(helper.programFetchCoordinator().state.pendingHaIds.size, 1);
 
   releaseWasherFetch();
-  // the fetch loop waits 500ms between devices to avoid
-  // hammering the API before its finally block (which drains the pending
-  // queue) runs.
-  await wait(600);
+  // The fetch loop pauses 500ms after each device, then its finally block drains the pending queue.
+  // Wait until the follow-up fetch has ended as well: left running, it would hit the stubs of a
+  // later case (programService = null) and fail there as an unhandled rejection.
+  const overlapCoordinator = helper.programFetchCoordinator();
+  await waitUntil(() => overlapFetchOrder.length === 2 && !overlapCoordinator.isInFlight());
+  assert.strictEqual(overlapCoordinator.isInFlight(), false, "the follow-up fetch must end");
 
   assert.deepStrictEqual(
     overlapFetchOrder,
