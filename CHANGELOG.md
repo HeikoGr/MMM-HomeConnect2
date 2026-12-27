@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.10.1](https://github.com/HeikoGr/MMM-HomeConnect2/compare/v1.10.0...v1.10.1) (2026-12-27)
+
+
+### 🐛 Fixes
+
+* keep the main branch hint within the module and show it during login ([#171](https://github.com/HeikoGr/MMM-HomeConnect2/issues/171)) ([89ab9e2](https://github.com/HeikoGr/MMM-HomeConnect2/commit/89ab9e23448c9d8159ac3362f37e50b7e6dc68a8))
+
+
+### 🧱 Refactoring
+
+* **auth:** generate the login QR code with uqr ([#173](https://github.com/HeikoGr/MMM-HomeConnect2/issues/173)) ([b3046a2](https://github.com/HeikoGr/MMM-HomeConnect2/commit/b3046a2e3c457c1cb38f3dd25e85b1f11f6c2e72))
+
 ## [1.10.0](https://github.com/HeikoGr/MMM-HomeConnect2/compare/v1.9.1...v1.10.0) (2026-12-27)
 
 

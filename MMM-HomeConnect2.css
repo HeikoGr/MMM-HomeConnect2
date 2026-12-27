@@ -211,6 +211,17 @@
   color: #ffe1b8;
 }
 
+/* As wide as the rest of the module: the text wraps instead of widening it. */
+:where(.MMM-HomeConnect2) .hc-status-banner-fit {
+  box-sizing: border-box;
+  width: 0;
+  min-width: 100%;
+}
+
+:where(.MMM-HomeConnect2) .auth-container + .hc-status-banner-fit {
+  margin-top: 10px;
+}
+
 :where(.MMM-HomeConnect2) .hc-status-banner-title {
   font-size: 12px;
   font-weight: 600;
