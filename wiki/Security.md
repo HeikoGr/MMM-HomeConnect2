@@ -37,4 +37,4 @@ If you think the token got out (an exposed mirror, a shared backup, a log posted
 
 ## Reporting a vulnerability
 
-See [SECURITY.md](https://github.com/HeikoGr/MMM-HomeConnect2/blob/master/SECURITY.md).
+See [SECURITY.md](https://github.com/HeikoGr/MMM-HomeConnect2/blob/main/SECURITY.md).

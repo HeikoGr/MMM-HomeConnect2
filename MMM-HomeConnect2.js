@@ -184,6 +184,10 @@ Module.register("MMM-HomeConnect2", {
         this.lifecycle.render();
         break;
       }
+      case "LEGACY_BRANCH":
+        this.onLegacyBranch = true;
+        this.lifecycle.render();
+        break;
       case "DEBUG_STATS":
         this.debugStats = safePayload || {};
         // The stats arrive on every API call and SSE keep-alive; only the debug
@@ -314,6 +318,7 @@ Module.register("MMM-HomeConnect2", {
         lastInitStatus: this.lastInitStatus,
         lastInitStatusReceivedAt: this.lastInitStatusReceivedAt,
         authStatus: this.authStatus,
+        onLegacyBranch: this.onLegacyBranch,
       },
       ctx,
     );
