@@ -300,16 +300,18 @@ Module.register("MMM-HomeConnect2", {
       }
     };
 
+    // Below the login and error views, so the QR code keeps its place.
+    const legacyBranchNotice = views.renderLegacyBranchNotice(this.onLegacyBranch, ctx);
     if (this.authInfo && this.authInfo.status === "waiting") {
-      append(views.renderAuthInfo(this.authInfo, ctx));
+      append(views.renderAuthInfo(this.authInfo, ctx), legacyBranchNotice);
       return div;
     }
     if (this.authStatus && this.authStatus.status === "polling") {
-      append(views.renderAuthStatus(this.authStatus, ctx));
+      append(views.renderAuthStatus(this.authStatus, ctx), legacyBranchNotice);
       return div;
     }
     if (this.authStatus && this.authStatus.status === "error") {
-      append(views.renderAuthError(this.authStatus, ctx));
+      append(views.renderAuthError(this.authStatus, ctx), legacyBranchNotice);
       return div;
     }
 

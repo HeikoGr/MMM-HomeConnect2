@@ -158,6 +158,21 @@ function createInstance(overrides = {}) {
     const legacyHtml = runningInstance.getDom().innerHTML;
     assert.ok(legacyHtml.includes("LEGACY_BRANCH_TITLE"));
     assert.ok(legacyHtml.includes("ACTIVE_PROGRAM: Eco 40-60"));
+
+    // The login and error views replace the other notices, but not this one.
+    for (const state of [
+      { authInfo: { status: "waiting", verification_uri: "https://example.org", user_code: "ABCD" } },
+      { authStatus: { status: "polling" } },
+      { authStatus: { status: "error", message: "failed" } },
+    ]) {
+      const loginInstance = createInstance(state);
+      assert.ok(!loginInstance.getDom().innerHTML.includes("LEGACY_BRANCH"));
+      loginInstance.onLegacyBranch = true;
+      const loginHtml = loginInstance.getDom().innerHTML;
+      assert.ok(
+        loginHtml.indexOf("auth-") >= 0 && loginHtml.indexOf("auth-") < loginHtml.indexOf("LEGACY_BRANCH_TITLE"),
+      );
+    }
     assert.ok(runningDom.innerHTML.includes("Silent • varioSpeed"));
     assert.ok(runningDom.innerHTML.includes("35%"));
     assert.ok(runningDom.innerHTML.includes("deviceProgressBar"));
