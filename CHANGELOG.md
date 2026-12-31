@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.10.2](https://github.com/HeikoGr/MMM-HomeConnect2/compare/v1.10.1...v1.10.2) (2026-12-31)
+
+
+### 🔧 Maintenance
+
+* **deps:** bump eventsource from 5.1.7 to 5.1.8 in the npm-production group ([#176](https://github.com/HeikoGr/MMM-HomeConnect2/issues/176)) ([6c9fc1c](https://github.com/HeikoGr/MMM-HomeConnect2/commit/6c9fc1c62ae5b1b276e27050b1f565f70678b803))
+* **deps:** bump googleapis/release-please-action from 5.0.2 to 5.0.4 in the actions group ([#175](https://github.com/HeikoGr/MMM-HomeConnect2/issues/175)) ([fe8419b](https://github.com/HeikoGr/MMM-HomeConnect2/commit/fe8419bad8780e855012191be600b5a305e8e177))
+
 ## [1.10.1](https://github.com/HeikoGr/MMM-HomeConnect2/compare/v1.10.0...v1.10.1) (2026-12-27)
 
 
